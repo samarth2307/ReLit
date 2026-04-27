@@ -1,7 +1,7 @@
 // app/(auth)/sign-in.tsx
 import { useState } from 'react';
 import {
-  View, Text, TextInput, StyleSheet, TouchableOpacity,
+  Text, TextInput, StyleSheet, TouchableOpacity,
   Alert, KeyboardAvoidingView, Platform, ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';

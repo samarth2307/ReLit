@@ -27,7 +27,6 @@ export default function FAQScreen() {
       <Button
         label="Contact Us"
         onPress={() => router.push('/inquiry')}
-        style={styles.btn}
       />
     </ScrollView>
   );
@@ -37,5 +36,4 @@ const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: Colors.background },
   content: { paddingHorizontal: 20, paddingBottom: 40 },
   list: { marginBottom: 32 },
-  btn: {},
 });
