@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "ReSurge",
+    "slug": "resurge-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.resurge.native"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "org.resurge.native"
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "scheme": "resurge"
+  }
+}
