@@ -1,11 +1,16 @@
 // src/components/InstitutionLogos.tsx
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { INSTITUTION_NAMES } from '../constants/content';
+import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
 import { Colors } from '../constants/colors';
 
+const LOGOS = [
+  require('../../assets/images/1.png'),
+  require('../../assets/images/2.webp'),
+  require('../../assets/images/3.png'),
+];
+
 export function InstitutionLogos() {
-  // Duplicate array to create infinite scroll illusion
-  const names = [...INSTITUTION_NAMES, ...INSTITUTION_NAMES];
+  // Duplicate to create infinite scroll illusion
+  const logos = [...LOGOS, ...LOGOS, ...LOGOS];
 
   return (
     <View style={styles.container}>
@@ -15,9 +20,9 @@ export function InstitutionLogos() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.strip}
       >
-        {names.map((name, i) => (
+        {logos.map((source, i) => (
           <View key={i} style={styles.badge}>
-            <Text style={styles.badgeText}>{name}</Text>
+            <Image source={source} style={styles.logo} resizeMode="contain" />
           </View>
         ))}
       </ScrollView>
@@ -34,7 +39,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     textAlign: 'center',
   },
-  strip: { paddingHorizontal: 4, gap: 10, alignItems: 'center' },
+  strip: { paddingHorizontal: 4, gap: 16, alignItems: 'center' },
   badge: {
     backgroundColor: Colors.surface,
     borderRadius: 8,
@@ -42,6 +47,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderWidth: 1,
     borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  badgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary },
+  logo: { width: 100, height: 40 },
 });

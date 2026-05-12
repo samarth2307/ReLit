@@ -1,62 +1,27 @@
-// app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../src/constants/colors';
+import BottomTabBar from '@/components/BottomTabBar';
+import TopBar from '@/components/TopBar';
 
 export default function TabLayout() {
   return (
     <Tabs
+      tabBar={(props) => <BottomTabBar {...props} />}
       screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: Colors.textPrimary,
-        tabBarInactiveTintColor: Colors.textMuted,
-        tabBarStyle: {
-          backgroundColor: Colors.background,
-          borderTopColor: Colors.border,
-          borderTopWidth: 1,
-        },
-        tabBarLabelStyle: {
-          fontFamily: 'Inter_500Medium',
-          fontSize: 11,
+        header: ({ route }) => {
+          const titles: Record<string, string> = {
+            index: 'Discovery',
+            feed: 'Discovery',
+            followed: 'Discovery',
+            star: 'Discovery',
+          };
+          return <TopBar title={titles[route.name] ?? 'Discovery'} />;
         },
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="services"
-        options={{
-          title: 'Services',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="briefcase-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="about"
-        options={{
-          title: 'About',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="information-circle-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="faq"
-        options={{
-          title: 'FAQ',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="help-circle-outline" size={size} color={color} />
-          ),
-        }}
-      />
+      <Tabs.Screen name="feed" options={{ title: 'Feed' }} />
+      <Tabs.Screen name="followed" options={{ title: 'Followed' }} />
+      <Tabs.Screen name="star" options={{ title: 'Star' }} />
+      <Tabs.Screen name="index" options={{ title: 'Resurge' }} />
     </Tabs>
   );
 }
